@@ -1,0 +1,9 @@
+body { margin: 0; font-family: "Segoe UI", sans-serif; font-size: 14px; color: #1F2933; }
+main { max-width: 390px; margin: auto; padding: 24px; }
+h1 { font-size: 24px; color: #1B3A6B; }
+input, button { display: block; box-sizing: border-box; width: 100%; padding: 10px; margin-top: 12px; border-radius: 4px; font: inherit; }
+input { border: 1px solid #888; }
+button { border: 0; background: #1B3A6B; color: white; text-align: center; text-decoration: none; cursor: pointer; }
+button:hover:hover { background: #2B5599; }
+button:disabled { opacity: .5; }
+.erro { color: #A61B1B; }

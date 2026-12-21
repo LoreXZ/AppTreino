@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Organização de Treino</title>
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<main>
+  <section id="login">
+    <h1>Organização de Treino</h1>
+    <form id="form-login">
+      <input type="email" id="email" placeholder="E-mail" required>
+      <input type="password" id="senha" placeholder="Senha (8+ caracteres)" required>
+      <p class="erro" id="erro-login"></p>
+      <button>Entrar</button>
+    </form>
+  </section>
+  <section id="treino" hidden>
+    <h1 id="nome-treino"></h1>
+    <ul id="lista"></ul>
+    <button id="iniciar">Iniciar treino</button>
+    <button id="sair">Sair</button>
+  </section>
+  <section id="execucao" hidden>
+    <h1 id="exercicio"></h1>
+    <p id="progresso"></p>
+    <form id="form-serie">
+      <input id="reps" inputmode="numeric" placeholder="Repetições">
+      <input id="carga" inputmode="decimal" placeholder="Carga (kg)">
+      <p class="erro" id="erro-serie"></p>
+      <button id="concluir">Concluir série</button>
+    </form>
+    <button id="finalizar">Finalizar treino</button>
+  </section>
+  <section id="resumo" hidden>
+    <h1>Resumo do treino</h1>
+    <p id="res-series"></p>
+    <p id="res-volume"></p>
+    <button id="voltar">Voltar</button>
+  </section>
+</main>
+<script src="js/model.js"></script>
+<script src="js/controller.js"></script>
+<script src="js/view.js"></script>
+</body>
+</html>
