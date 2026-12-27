@@ -1,4 +1,3 @@
-// View: atualiza o HTML e captura os eventos
 const $ = (id) => document.getElementById(id);
 
 function mostrar(tela) {
@@ -36,9 +35,17 @@ $("iniciar").onclick = () => {
 
 $("form-serie").addEventListener("submit", (ev) => {
   ev.preventDefault();
+  const v = $("video").files[0];
+  if (v && (!["video/mp4", "video/webm"].includes(v.type) || v.size > 50 * 1024 * 1024)) {
+    $("erro-serie").textContent = "Vídeo deve ser MP4 ou WebM, com até 50 MB.";
+    return;
+  }
   const ok = controller.registrarSerie($("reps").value, $("carga").value);
   $("erro-serie").textContent = ok ? "" : "Informe números não negativos.";
-  if (ok) atualizarExecucao();
+  if (ok) {
+    $("video").value = "";
+    atualizarExecucao();
+  }
 });
 
 $("finalizar").onclick = () => {
