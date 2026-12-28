@@ -1,9 +1,9 @@
-const CHAVE = "apptreino";
+const CHAVE = "apptreino_v2";
 const dadosIniciais = {
   usuarios: [
-    { nome: "Ana Souza", email: "aluno@treino.com", senha: "12345678", perfil: "Aluno" },
-    { nome: "Carlos Lima", email: "instrutor@treino.com", senha: "12345678", perfil: "Instrutor" },
-    { nome: "Admin", email: "admin@treino.com", senha: "12345678", perfil: "Administrador" }
+    { nome: "Ana Souza", email: "aluno@treino.com", senha: "ef797c8118f02dfb649607dd5d3f8c7623048c9c063d532cc95c5ed7a898a64f", perfis: ["Aluno"] },
+    { nome: "Carlos Lima", email: "instrutor@treino.com", senha: "ef797c8118f02dfb649607dd5d3f8c7623048c9c063d532cc95c5ed7a898a64f", perfis: ["Instrutor", "Aluno"] },
+    { nome: "Admin", email: "admin@treino.com", senha: "ef797c8118f02dfb649607dd5d3f8c7623048c9c063d532cc95c5ed7a898a64f", perfis: ["Administrador"] }
   ],
   treino: {
     nome: "Treino A: Peito e Tríceps",
