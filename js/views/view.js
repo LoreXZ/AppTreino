@@ -14,13 +14,17 @@ function atualizarExecucao() {
 $("form-login").addEventListener("submit", (ev) => {
   ev.preventDefault();
   if (!controller.entrar($("email").value, $("senha").value)) {
-    $("erro-login").textContent = "E-mail inválido ou senha curta.";
+    $("erro-login").textContent = "E-mail ou senha incorretos.";
+    return;
+  }
+  if (controller.usuario.perfil !== "Aluno") {
+    $("erro-login").textContent = "Telas deste perfil em construção.";
     return;
   }
   ev.target.reset();
   $("erro-login").textContent = "";
-  $("nome-treino").textContent = treino.nome;
-  $("lista").innerHTML = treino.exercicios
+  $("nome-treino").textContent = db.treino.nome;
+  $("lista").innerHTML = db.treino.exercicios
     .map((e) => `<li>${e.nome} - ${e.series} x ${e.repeticoes}</li>`).join("");
   mostrar("treino");
 });
@@ -50,10 +54,17 @@ $("form-serie").addEventListener("submit", (ev) => {
 
 $("finalizar").onclick = () => {
   if (controller.atual() && !confirm("Finalizar treino incompleto?")) return;
+  if (!controller.finalizar()) {
+    alert("Não foi possível salvar o treino. Tente novamente.");
+    return;
+  }
   $("res-series").textContent = `Séries: ${controller.series.length}`;
   $("res-volume").textContent = `Volume: ${controller.volume()} kg`;
   mostrar("resumo");
 };
 
 $("voltar").onclick = () => mostrar("treino");
-$("sair").onclick = () => mostrar("login");
+$("sair").onclick = () => {
+  controller.sair();
+  mostrar("login");
+};
