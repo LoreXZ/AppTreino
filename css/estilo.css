@@ -7,3 +7,4 @@ button { border: 0; background: #1B3A6B; color: white; text-align: center; text-
 button:hover:hover { background: #2B5599; }
 button:disabled { opacity: .5; }
 .erro { color: #A61B1B; }
+select, video, progress { width: 100%; margin-top: 12px; }

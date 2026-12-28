@@ -14,14 +14,54 @@
       <input type="email" id="email" placeholder="E-mail" required>
       <input type="password" id="senha" placeholder="Senha (8+ caracteres)" required>
       <p class="erro" id="erro-login"></p>
+      <p id="aviso-login" role="status"></p>
       <button>Entrar</button>
+      <button type="button" data-tela="cadastro">Criar conta</button>
+      <button type="button" data-tela="recuperar">Esqueci a senha</button>
     </form>
+  </section>
+  <section id="cadastro" hidden>
+    <h1>Criar conta</h1>
+    <form id="form-cadastro" novalidate>
+      <input type="text" id="cad-nome" placeholder="Nome">
+      <input type="email" id="cad-email" placeholder="E-mail">
+      <input type="password" id="cad-senha" placeholder="Senha (8+ caracteres)">
+      <input type="text" id="cad-objetivo" placeholder="Objetivo de treino">
+      <p class="erro" id="erro-cadastro" role="alert"></p>
+      <button>Cadastrar</button>
+      <button type="button" data-tela="login">Voltar</button>
+    </form>
+  </section>
+  <section id="recuperar" hidden>
+    <h1>Esqueci minha senha</h1>
+    <form id="form-recuperar" novalidate>
+      <p>Simulação sem envio de e-mail: defina a nova senha.</p>
+      <input type="email" id="rec-email" placeholder="E-mail">
+      <input type="password" id="rec-senha" placeholder="Nova senha">
+      <p class="erro" id="erro-recuperar" role="alert"></p>
+      <button>Redefinir senha</button>
+      <button type="button" data-tela="login">Voltar</button>
+    </form>
+  </section>
+  <section id="perfil" hidden>
+    <h1>Selecionar Perfil</h1>
+    <div id="perfis"></div>
+    <button data-tela="login">Sair</button>
+  </section>
+  <section id="home" hidden>
+    <h1 id="titulo-home"></h1>
+    <div id="menu"></div>
+    <button class="alternar">Alternar perfil</button>
+    <button data-tela="login">Sair</button>
   </section>
   <section id="treino" hidden>
     <h1 id="nome-treino"></h1>
     <ul id="lista"></ul>
     <button id="iniciar">Iniciar treino</button>
-    <button id="sair">Sair</button>
+    <button id="ver-historico">Histórico e Evolução</button>
+    <button id="ver-medidas">Perfil e Medidas</button>
+    <button class="alternar">Alternar perfil</button>
+    <button data-tela="login">Sair</button>
   </section>
   <section id="execucao" hidden>
     <h1 id="exercicio"></h1>
@@ -35,6 +75,7 @@
     </form>
     <button id="finalizar">Finalizar treino</button>
   </section>
+  <section id="extra" hidden></section>
   <section id="resumo" hidden>
     <h1>Resumo do treino</h1>
     <p id="res-series"></p>
@@ -44,6 +85,8 @@
 </main>
 <script src="js/models/model.js"></script>
 <script src="js/controllers/controller.js"></script>
+<script src="js/controllers/gestao.js"></script>
 <script src="js/views/view.js"></script>
+<script src="js/views/telas.js"></script>
 </body>
 </html>

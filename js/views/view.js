@@ -11,23 +11,76 @@ function atualizarExecucao() {
   $("concluir").disabled = !e;
 }
 
-$("form-login").addEventListener("submit", (ev) => {
-  ev.preventDefault();
-  if (!controller.entrar($("email").value, $("senha").value)) {
+function abrirPerfil(perfil) {
+  controller.perfil = perfil;
+  if (perfil !== "Aluno") {
+    abrirHome(perfil);
+  } else {
+    const t = gestao.treino(controller.usuario.email);
+    $("nome-treino").textContent = t.nome;
+    $("lista").replaceChildren(...t.exercicios.map((e) => el("li", `${e.nome} - ${e.series} x ${e.repeticoes}`)));
+    $("iniciar").disabled = !t.exercicios.length;
+    mostrar("treino");
+  }
+  const varios = controller.usuario.perfis.length > 1;
+  document.querySelectorAll(".alternar").forEach((b) => (b.hidden = !varios));
+}
+
+function selecionarPerfil() {
+  $("perfis").replaceChildren(...controller.usuario.perfis.map((p) => {
+    const b = document.createElement("button");
+    b.textContent = p;
+    b.onclick = () => abrirPerfil(p);
+    return b;
+  }));
+  mostrar("perfil");
+}
+
+function aoEnviar(id, acao) {
+  $(id).addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const botao = ev.submitter;
+    botao.disabled = true;
+    try { await acao(ev.target); } finally { botao.disabled = false; }
+  });
+}
+
+aoEnviar("form-login", async (form) => {
+  $("aviso-login").textContent = "";
+  if (!(await controller.entrar($("email").value, $("senha").value))) {
     $("erro-login").textContent = "E-mail ou senha incorretos.";
     return;
   }
-  if (controller.usuario.perfil !== "Aluno") {
-    $("erro-login").textContent = "Telas deste perfil em construção.";
-    return;
-  }
-  ev.target.reset();
+  form.reset();
   $("erro-login").textContent = "";
-  $("nome-treino").textContent = db.treino.nome;
-  $("lista").innerHTML = db.treino.exercicios
-    .map((e) => `<li>${e.nome} - ${e.series} x ${e.repeticoes}</li>`).join("");
-  mostrar("treino");
+  if (controller.usuario.perfis.length > 1) selecionarPerfil();
+  else abrirPerfil(controller.usuario.perfis[0]);
 });
+
+function concluirNoLogin(form, erro, idErro, sucesso) {
+  $(idErro).textContent = erro;
+  if (erro) return;
+  form.reset();
+  $("aviso-login").textContent = sucesso;
+  mostrar("login");
+}
+
+aoEnviar("form-cadastro", async (form) => {
+  const erro = await controller.cadastrar($("cad-nome").value, $("cad-email").value, $("cad-senha").value, $("cad-objetivo").value);
+  concluirNoLogin(form, erro, "erro-cadastro", "Cadastro realizado com sucesso.");
+});
+
+aoEnviar("form-recuperar", async (form) => {
+  const erro = await controller.redefinir($("rec-email").value, $("rec-senha").value);
+  concluirNoLogin(form, erro, "erro-recuperar", "Senha redefinida.");
+});
+
+document.querySelectorAll("[data-tela]").forEach((b) => (b.onclick = () => {
+  if (b.dataset.tela === "login") controller.sair();
+  else $("aviso-login").textContent = "";
+  mostrar(b.dataset.tela);
+}));
+document.querySelectorAll(".alternar").forEach((b) => (b.onclick = selecionarPerfil));
 
 $("iniciar").onclick = () => {
   controller.iniciar();
@@ -47,6 +100,7 @@ $("form-serie").addEventListener("submit", (ev) => {
   const ok = controller.registrarSerie($("reps").value, $("carga").value);
   $("erro-serie").textContent = ok ? "" : "Informe números não negativos.";
   if (ok) {
+    if (v) gestao.videos.push({ email: controller.usuario.email, exercicio: $("exercicio").textContent, url: URL.createObjectURL(v) });
     $("video").value = "";
     atualizarExecucao();
   }
@@ -64,7 +118,3 @@ $("finalizar").onclick = () => {
 };
 
 $("voltar").onclick = () => mostrar("treino");
-$("sair").onclick = () => {
-  controller.sair();
-  mostrar("login");
-};
